@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Issue Reporter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            margin: 70px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .register {
+            background: #16a34a;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .divider {
+            margin: 25px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Campus Issue Reporter</h1>
+
+    <p class="subtitle">
+        Student Login
+    </p>
+
+
+    <!-- STUDENT LOGIN -->
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+    >
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+    >
+
+
+    <button
+        type="button"
+        onclick="loginUser()"
+    >
+        Student Login
+    </button>
+
+
+    <button
+        type="button"
+        class="register"
+        onclick="registerUser()"
+    >
+        Create Student Account
+    </button>
+
+
+    <p id="result"></p>
+
+
+    <div class="divider"></div>
+
+
+    <button
+        type="button"
+        onclick="window.location.href='admin.html'"
+    >
+        Admin Login
+    </button>
+
+</div>
+
+
+<!-- IMPORTANT -->
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

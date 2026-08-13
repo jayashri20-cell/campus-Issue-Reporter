@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #4f46e5;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            background: #4f46e5;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+        }
+
+        #admin-content {
+            display: none;
+        }
+
+        #admin-login {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        #admin-login-result,
+        #admin-message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .admin-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .complaint-card {
+            border: 1px solid #dbe3f0;
+            padding: 22px;
+            margin-top: 20px;
+            border-radius: 14px;
+            background: #fafcff;
+        }
+
+        .complaint-card h3 {
+            margin-top: 0;
+            color: #2563eb;
+            font-size: 21px;
+        }
+
+        .complaint-info {
+            margin: 9px 0;
+            line-height: 1.5;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .status-row {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .status-row select {
+            max-width: 300px;
+            margin-right: 10px;
+        }
+
+        .save-btn {
+            background: #16a34a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .error {
+            color: #dc2626;
+            background: #fef2f2;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .navigation {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            background: #64748b;
+        }
+
+        .dashboard-btn {
+            background: #2563eb;
+        }
+
+        .logout-btn-bottom {
+            background: #dc2626;
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                width: 95%;
+                padding: 20px;
+                margin: 20px auto;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .status-row select {
+                max-width: 100%;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .navigation button {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <h1>
+        Admin Dashboard
+    </h1>
+
+    <p class="subtitle">
+        Manage and update campus complaints
+    </p>
+
+
+    <!-- ================= ADMIN LOGIN ================= -->
+
+    <div id="admin-login">
+
+        <h2>
+            Login as Administrator
+        </h2>
+
+        <input
+            type="email"
+            id="admin-email"
+            placeholder="Admin Email"
+        >
+
+        <input
+            type="password"
+            id="admin-password"
+            placeholder="Password"
+        >
+
+        <button
+            type="button"
+            onclick="adminLogin()"
+        >
+            Admin Login
+        </button>
+
+        <p id="admin-login-result"></p>
+
+    </div>
+
+
+    <!-- ================= ADMIN CONTENT ================= -->
+
+    <div id="admin-content">
+
+
+        <div class="top-bar">
+
+            <span class="admin-badge">
+                ✓ Admin Access Granted
+            </span>
+
+        </div>
+
+
+        <p id="admin-message">
+            Loading complaints...
+        </p>
+
+
+        <h2>
+            All Complaints
+        </h2>
+
+
+        <div id="admin-complaint-list">
+
+            <div class="loading">
+                Loading complaints...
+            </div>
+
+        </div>
+
+
+        <!-- ================= NAVIGATION ================= -->
+
+        <div class="navigation">
+
+            <button
+                type="button"
+                class="back-btn"
+                onclick="history.back()"
+            >
+                ← Back
+            </button>
+
+
+            <button
+                type="button"
+                class="dashboard-btn"
+                onclick="window.location.href='dashboard.html'"
+            >
+                🏠 Back to Dashboard
+            </button>
+
+
+            <button
+                type="button"
+                class="logout-btn-bottom"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     EXISTING PROJECT SCRIPT
+========================= -->
+
+<script
+    type="module"
+    src="script.js">
+</script>
+
+
+</body>
+
+</html>s

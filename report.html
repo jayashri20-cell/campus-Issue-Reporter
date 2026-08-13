@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Issue | Campus Issue Reporter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                linear-gradient(135deg, #eef2ff, #f8fafc, #e0f2fe);
+            color: #1e293b;
+        }
+
+        /* =========================
+           TOP NAVBAR
+        ========================= */
+
+        .navbar {
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 15px rgba(15, 23, 42, 0.08);
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        .brand span {
+            color: #0f172a;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            color: #4f46e5;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .page {
+            width: 92%;
+            max-width: 850px;
+            margin: 45px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading .icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #4f46e5;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+        }
+
+        .heading h1 {
+            margin: 0;
+            font-size: 32px;
+            color: #0f172a;
+        }
+
+        .heading p {
+            margin-top: 9px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* =========================
+           USER CARD
+        ========================= */
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .user-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: #4f46e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .user-text small {
+            display: block;
+            color: #64748b;
+            margin-bottom: 3px;
+        }
+
+        .user-text strong {
+            color: #1e293b;
+            word-break: break-word;
+        }
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow:
+                0 15px 45px rgba(15, 23, 42, 0.09);
+        }
+
+        .form-title {
+            margin: 0 0 5px;
+            font-size: 21px;
+            color: #0f172a;
+        }
+
+        .form-description {
+            margin: 0 0 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 13px 15px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #ffffff;
+            color: #1e293b;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.10);
+        }
+
+        textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        /* =========================
+           SUBMIT BUTTON
+        ========================= */
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            padding: 15px;
+            background: #4f46e5;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+        }
+
+        .submit-btn:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESULT MESSAGE
+        ========================= */
+
+        #result {
+            min-height: 24px;
+            text-align: center;
+            margin: 18px 0 0;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           BOTTOM BUTTONS
+        ========================= */
+
+        .bottom-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .secondary-btn {
+            flex: 1;
+            padding: 13px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            color: #475569;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .secondary-btn:hover {
+            border-color: #6366f1;
+            color: #4f46e5;
+            background: #f8faff;
+        }
+
+        /* =========================
+           INFO BOX
+        ========================= */
+
+        .info-box {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: #334155;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .page {
+                width: 94%;
+                margin: 30px auto;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .form-card {
+                padding: 22px;
+                border-radius: 16px;
+            }
+
+            .bottom-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <div class="brand">
+            Campus <span>Issue Reporter</span>
+        </div>
+
+        <a
+            href="dashboard.html"
+            class="back-btn"
+        >
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- =========================
+         MAIN PAGE
+    ========================== -->
+
+    <main class="page">
+
+        <!-- PAGE HEADING -->
+
+        <div class="heading">
+
+            <div class="icon">
+                📝
+            </div>
+
+            <h1>
+                Report an Issue
+            </h1>
+
+            <p>
+                Help us improve your campus by reporting a problem.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             USER INFORMATION
+        ========================== -->
+
+        <div class="user-card">
+
+            <div class="user-icon">
+                👤
+            </div>
+
+            <div class="user-text">
+
+                <small>
+                    Logged in student
+                </small>
+
+                <strong id="user-email">
+                    Student
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             FORM
+        ========================== -->
+
+        <div class="form-card">
+
+            <h2 class="form-title">
+                Complaint Details
+            </h2>
+
+            <p class="form-description">
+                Please provide accurate information so the issue can be resolved quickly.
+            </p>
+
+
+            <!-- TITLE -->
+
+            <div class="form-group">
+
+                <label for="title">
+                    Issue Title
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Example: Broken classroom fan"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- CATEGORY -->
+
+            <div class="form-group">
+
+                <label for="category">
+                    Category
+                    <span class="required">*</span>
+                </label>
+
+                <select id="category">
+
+                    <option value="">
+                        Select an issue category
+                    </option>
+
+                    <option value="Electrical">
+                        ⚡ Electrical
+                    </option>
+
+                    <option value="Water">
+                        💧 Water
+                    </option>
+
+                    <option value="Cleanliness">
+                        🧹 Cleanliness
+                    </option>
+
+                    <option value="Infrastructure">
+                        🏢 Infrastructure
+                    </option>
+
+                    <option value="Internet">
+                        🌐 Internet
+                    </option>
+
+                    <option value="Classroom">
+                        🏫 Classroom
+                    </option>
+
+                    <option value="Hostel">
+                        🛏️ Hostel
+                    </option>
+
+                    <option value="Other">
+                        📌 Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <div class="form-group">
+
+                <label for="location">
+                    Location
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Example: Block A, Room 204"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                    <span class="required">*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="Describe the problem clearly..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="button"
+                class="submit-btn"
+                onclick="submitIssue()"
+            >
+                Submit Complaint
+            </button>
+
+
+            <!-- RESULT -->
+
+            <p id="result"></p>
+
+
+            <!-- INFO -->
+
+            <div class="info-box">
+
+                <strong>💡 Tip:</strong>
+                Include the exact location and a clear description
+                of the problem. This helps the administration resolve
+                your complaint faster.
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             BOTTOM ACTIONS
+        ========================== -->
+
+        <div class="bottom-actions">
+
+            <a
+                href="dashboard.html"
+                class="secondary-btn"
+            >
+                ← Back to Dashboard
+            </a>
+
+            <a
+                href="my-complaints.html"
+                class="secondary-btn"
+            >
+                View My Complaints
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         YOUR EXISTING SCRIPT
+    ========================== -->
+
+    <script type="module" src="script.js"></script>
+
+
+    <!-- =========================
+         SHOW LOGGED-IN EMAIL
+    ========================== -->
+
+    <script type="module">
+
+        import {
+            initializeApp,
+            getApps
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+        import {
+            getAuth,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+        const firebaseConfig = {
+
+            apiKey:
+                "AIzaSyCu2CrrwdKyJuSn7Lx2HLyQfzAzUQTvULo",
+
+            authDomain:
+                "campus-issue-reporter-840c3.firebaseapp.com",
+
+            projectId:
+                "campus-issue-reporter-840c3",
+
+            storageBucket:
+                "campus-issue-reporter-840c3.firebasestorage.app",
+
+            messagingSenderId:
+                "334564786374",
+
+            appId:
+                "1:334564786374:web:17e961e88146651ee917c7",
+
+            measurementId:
+                "G-RY50ZF6VPZ"
+        };
+
+
+        let reportApp;
+
+        if (getApps().length === 0) {
+
+            reportApp =
+                initializeApp(firebaseConfig);
+
+        } else {
+
+            reportApp =
+                getApps()[0];
+
+        }
+
+
+        const reportAuth =
+            getAuth(reportApp);
+
+
+        const emailElement =
+            document.getElementById("user-email");
+
+
+        onAuthStateChanged(
+            reportAuth,
+            function(user) {
+
+                if (user) {
+
+                    emailElement.innerText =
+                        user.email;
+
+                } else {
+
+                    emailElement.innerText =
+                        "Not logged in";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
